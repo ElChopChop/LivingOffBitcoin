@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Living Calculator - How Long Can You Live Off Your Bitcoin?</title>
+    <meta name="description"
+        content="Calculate how long you can live off your Bitcoin holdings with accurate UK Capital Gains Tax calculations.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <div class="bitcoin-icon">₿</div>
+            <h1 class="hero-title">Bitcoin Living Calculator</h1>
+            <p class="hero-subtitle">Discover how long you can live off your Bitcoin holdings</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Calculator Card -->
+        <div class="calculator-card glass-card">
+            <h2>Your Bitcoin Details</h2>
+
+            <form id="calculator-form">
+                <!-- Bitcoin Price -->
+                <div class="form-group">
+                    <label for="btc-price">
+                        Bitcoin Price (GBP)
+                        <span class="label-hint">Live price loaded automatically</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <span class="input-icon">£</span>
+                        <input type="number" id="btc-price" step="0.01" required>
+                        <button type="button" id="refresh-price" class="refresh-btn" title="Refresh price">
+                            <span>↻</span>
+                        </button>
+                    </div>
+                    <div class="input-hint" id="price-status">Loading current BTC price...</div>
+                </div>
+
+                <!-- Bitcoin Owned -->
+                <div class="form-group">
+                    <label for="btc-owned">Bitcoin Owned</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon">₿</span>
+                        <input type="number" id="btc-owned" step="0.00000001" required placeholder="0.5">
+                    </div>
+                </div>
+
+                <!-- Annual Spending -->
+                <div class="form-group">
+                    <label for="annual-spending">Desired Annual Spending (GBP)</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon">£</span>
+                        <input type="number" id="annual-spending" required placeholder="20000" value="20000">
+                    </div>
+                </div>
+
+                <!-- Include Taxes Toggle -->
+                <div class="form-group toggle-group">
+                    <label class="toggle-container">
+                        <input type="checkbox" id="include-taxes" checked>
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-label-text">Include UK Capital Gains Tax</span>
+                    </label>
+                </div>
+
+
+
+                <!-- Tax Options (shown when taxes enabled) -->
+                <div id="tax-options" class="tax-section">
+                    <!-- Tax Rate -->
+                    <div class="form-group">
+                        <label>Taxpayer Rate</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <span>Basic Rate (18% CGT)</span>
+                                <input type="radio" name="tax-rate" value="18" checked>
+                                <span class="radio-custom"></span>
+                            </label>
+                            <label class="radio-label">
+                                <span>Higher Rate (24% CGT)</span>
+                                <input type="radio" name="tax-rate" value="24">
+                                <span class="radio-custom"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Cost Basis -->
+                    <div class="form-group">
+                        <label for="cost-basis">
+                            Average Cost Basis per BTC (GBP)
+                            <span class="label-hint">What you paid per Bitcoin on average</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">£</span>
+                            <input type="number" id="cost-basis" step="0.01" placeholder="30000">
+                        </div>
+                    </div>
+
+                    <!-- Number of Adults -->
+                    <div class="form-group">
+                        <label for="num-adults">
+                            Number of Adults in Household
+                            <span class="label-hint">£3,000 CGT allowance per adult</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">👥</span>
+                            <input type="number" id="num-adults" min="1" max="10" value="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bitcoin CAGR -->
+                <div class="form-group">
+                    <label for="btc-cagr">
+                        Expected Bitcoin CAGR
+                        <span class="label-hint">Compound Annual Growth Rate</span>
+                    </label>
+                    <div class="slider-container">
+                        <input type="range" id="btc-cagr" min="-50" max="200" value="20" step="1">
+                        <div class="slider-value">
+                            <span id="cagr-value">20</span>%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inflation Rate -->
+                <div class="form-group">
+                    <label for="inflation-rate">
+                        Expected Inflation Rate
+                        <span class="label-hint">Annual increase in cost of living</span>
+                    </label>
+                    <div class="slider-container">
+                        <input type="range" id="inflation-rate" min="0" max="20" value="2.5" step="0.1">
+                        <div class="slider-value">
+                            <span id="inflation-value">2.5</span>%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculate Button -->
+                <button type="submit" class="calculate-btn">
+                    <span class="btn-text">Calculate My Bitcoin Runway</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Fun Facts Sidebar -->
+        <div class="facts-card glass-card">
+            <h3>₿ Bitcoin Facts</h3>
+            <!-- Facts will be dynamically loaded by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Results Section (hidden initially) -->
+    <div id="results-section" class="results-section hidden">
+        <div class="container">
+            <div class="results-header">
+                <h2>Your Bitcoin Runway</h2>
+            </div>
+
+            <!-- Main Result Cards -->
+            <div class="result-cards">
+                <div class="result-card glass-card">
+                    <div class="result-icon">📅</div>
+                    <div class="result-label">Years of Living</div>
+                    <div class="result-value" id="years-value">0</div>
+                </div>
+                <div class="result-card glass-card">
+                    <div class="result-icon">💰</div>
+                    <div class="result-label">Annual Spending (Year 1)</div>
+                    <div class="result-value" id="annual-value">£0</div>
+                </div>
+                <div class="result-card glass-card">
+                    <div class="result-icon">📊</div>
+                    <div class="result-label">Monthly Spending (Year 1)</div>
+                    <div class="result-value" id="monthly-value">£0</div>
+                </div>
+                <div class="result-card glass-card">
+                    <div class="result-icon">🏛️</div>
+                    <div class="result-label">Total Tax Paid</div>
+                    <div class="result-value" id="total-tax-value">£0</div>
+                </div>
+            </div>
+
+            <!-- Summary Text -->
+            <div class="results-summary glass-card">
+                <p id="summary-text"></p>
+            </div>
+
+            <!-- CGT Breakdown (if taxes enabled) -->
+            <div id="cgt-breakdown" class="cgt-card glass-card hidden">
+                <h3>Capital Gains Tax Breakdown (Year 1)</h3>
+                <div class="cgt-details">
+                    <div class="cgt-row">
+                        <span class="cgt-label">Bitcoin Sold:</span>
+                        <span class="cgt-value" id="cgt-btc-sold">0 BTC</span>
+                    </div>
+                    <div class="cgt-row">
+                        <span class="cgt-label">Sale Proceeds:</span>
+                        <span class="cgt-value" id="cgt-proceeds">£0</span>
+                    </div>
+                    <div class="cgt-row">
+                        <span class="cgt-label">Cost Basis:</span>
+                        <span class="cgt-value" id="cgt-cost">£0</span>
+                    </div>
+                    <div class="cgt-row highlight">
+                        <span class="cgt-label">Capital Gain:</span>
+                        <span class="cgt-value" id="cgt-gain">£0</span>
+                    </div>
+                    <div class="cgt-row">
+                        <span class="cgt-label">Tax-Free Allowance:</span>
+                        <span class="cgt-value" id="cgt-allowance">£0</span>
+                    </div>
+                    <div class="cgt-row">
+                        <span class="cgt-label">Taxable Gain:</span>
+                        <span class="cgt-value" id="cgt-taxable">£0</span>
+                    </div>
+                    <div class="cgt-row highlight">
+                        <span class="cgt-label">CGT Due:</span>
+                        <span class="cgt-value" id="cgt-due">£0</span>
+                    </div>
+                    <div class="cgt-row total">
+                        <span class="cgt-label">Total Needed (Spend + Tax):</span>
+                        <span class="cgt-value" id="cgt-total">£0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Year-by-Year Table -->
+            <div class="table-card glass-card">
+                <h3>Year-by-Year Breakdown</h3>
+                <div class="table-wrapper">
+                    <table id="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>BTC Holdings</th>
+                                <th>BTC Value</th>
+                                <th>BTC Sold</th>
+                                <th>Spending</th>
+                                <th class="cgt-column">CGT</th>
+                                <th>Remaining</th>
+                            </tr>
+                        </thead>
+                        <tbody id="breakdown-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-card glass-card">
+                <h3>Bitcoin Value Over Time</h3>
+                <canvas id="btc-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
