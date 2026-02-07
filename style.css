@@ -693,6 +693,7 @@ tbody tr:hover {
     }
 }
 
+
 /* Loading Animation */
 @keyframes spin {
     to {
@@ -702,4 +703,480 @@ tbody tr:hover {
 
 .loading .btn-icon {
     animation: spin 1s linear infinite;
+}
+
+/* ============================================ */
+/* STRATEGY COMPARISON STYLES */
+/* ============================================ */
+
+/* Strategy Trigger Button */
+.strategy-trigger {
+    text-align: center;
+    margin: 3rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.compare-btn {
+    padding: 1.25rem 2.5rem;
+    background: linear-gradient(135deg, #4a90e2, #5a6fd8);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(74, 144, 226, 0.3);
+}
+
+.compare-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(74, 144, 226, 0.5);
+    background: linear-gradient(135deg, #5a9ff2, #6a7fe8);
+}
+
+.compare-btn:active {
+    transform: translateY(0);
+}
+
+.compare-btn .btn-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.compare-btn:hover .btn-icon {
+    transform: translateY(4px);
+}
+
+/* Strategy Section */
+.strategy-section {
+    background: linear-gradient(135deg, rgba(10, 14, 39, 0.6), rgba(26, 31, 58, 0.6));
+    padding: 4rem 0;
+    margin-top: 2rem;
+}
+
+.strategy-section.hidden {
+    display: none;
+}
+
+.strategy-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.strategy-header h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4a90e2, #5a6fd8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.strategy-header p {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
+
+/* Strategy Cards Grid */
+.strategy-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.strategy-card {
+    position: relative;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.strategy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 48px rgba(74, 144, 226, 0.3);
+}
+
+.strategy-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.75rem;
+    background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.strategy-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.strategy-tagline-card {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+/* Strategy Rules */
+.strategy-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.strategy-rule {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--input-bg);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    align-items: center;
+}
+
+.strategy-rule.active {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.15), rgba(90, 111, 216, 0.15));
+    border-color: #4a90e2;
+    box-shadow: 0 4px 16px rgba(74, 144, 226, 0.3);
+    transform: translateX(4px);
+}
+
+.rule-condition {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.strategy-rule.active .rule-condition {
+    color: #4a90e2;
+    font-weight: 600;
+}
+
+.rule-arrow {
+    color: var(--text-muted);
+    margin: 0 0.5rem;
+}
+
+.strategy-rule.active .rule-arrow {
+    color: #4a90e2;
+}
+
+.rule-action {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.rule-amount {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-orange);
+    white-space: nowrap;
+}
+
+.strategy-rule.active .rule-amount {
+    color: #4a90e2;
+    font-size: 1.1rem;
+}
+
+
+/* Comparison Chart Card */
+.comparison-chart-card {
+    margin-bottom: 2rem;
+}
+
+.comparison-chart-card canvas {
+    max-height: 400px;
+}
+
+/* Strategy Modal */
+.strategy-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.strategy-modal.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    max-width: 900px;
+    max-height: 90vh;
+    width: 90%;
+    overflow-y: auto;
+    z-index: 10000;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10001;
+}
+
+.modal-close:hover {
+    background: var(--error);
+    transform: rotate(90deg);
+    border-color: var(--error);
+}
+
+/* Strategy Detail Content */
+.strategy-detail h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #4a90e2, #5a6fd8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.strategy-tagline {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+/* Large Metrics Grid */
+.strategy-metrics-large {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.metric-large {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--input-bg);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.metric-large-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-orange);
+    margin-bottom: 0.5rem;
+}
+
+.metric-large-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Strategy Sections */
+.strategy-section-detail {
+    margin-bottom: 2.5rem;
+}
+
+.strategy-section-detail h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.strategy-section-detail p {
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.rules-list {
+    list-style: none;
+    padding: 0;
+}
+
+.rules-list li {
+    padding: 0.875rem 1.25rem;
+    background: var(--input-bg);
+    border-left: 4px solid var(--primary-orange);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Pros & Cons Grid */
+.pros-cons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.pros-section,
+.cons-section {
+    padding: 1.5rem;
+    background: var(--input-bg);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.pros-section h3 {
+    color: var(--success);
+    margin-bottom: 1rem;
+}
+
+.cons-section h3 {
+    color: var(--error);
+    margin-bottom: 1rem;
+}
+
+.pros-section ul,
+.cons-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.pros-section li,
+.cons-section li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.pros-section li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--success);
+    font-weight: 700;
+}
+
+.cons-section li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: var(--error);
+    font-weight: 700;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .strategy-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pros-cons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-header h2 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .strategy-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-metrics-large {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .strategy-header h2 {
+        font-size: 2rem;
+    }
+
+    .strategy-detail h2 {
+        font-size: 2rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .compare-btn {
+        width: 100%;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .strategy-metrics-large {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-large-value {
+        font-size: 1.5rem;
+    }
 }

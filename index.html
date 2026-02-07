@@ -264,6 +264,85 @@
                 <h3>Bitcoin Value Over Time</h3>
                 <canvas id="btc-chart"></canvas>
             </div>
+
+            <!-- Compare Strategies Button -->
+            <div class="strategy-trigger hidden">
+                <button id="compare-strategies-btn" class="compare-btn">
+                    <span>🎯 Compare Withdrawal Strategies</span>
+                    <span class="btn-icon">↓</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Strategy Comparison Section -->
+    <div id="strategy-section" class="strategy-section hidden">
+        <div class="container">
+            <div class="strategy-header">
+                <h2>Withdrawal Strategy Comparison</h2>
+                <p>Explore different models to maximize your Bitcoin longevity</p>
+            </div>
+
+            <!-- Strategy Overview Cards -->
+            <div class="strategy-cards">
+                <!-- ATH-Based Card -->
+                <div class="strategy-card glass-card" data-strategy="ath">
+                    <h3>ATH-Based Bands</h3>
+                    <p class="strategy-tagline-card">"Sell strength, avoid weakness"</p>
+
+                    <div class="strategy-rules" id="ath-rules">
+                        <!-- Rules populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Moving Average Card -->
+                <div class="strategy-card glass-card" data-strategy="ma">
+                    <h3>Moving Average</h3>
+                    <p class="strategy-tagline-card">"Follow the trend"</p>
+
+                    <div class="strategy-rules" id="ma-rules">
+                        <!-- Rules populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Volatility-Adjusted Card -->
+                <div class="strategy-card glass-card" data-strategy="volatility">
+                    <h3>Volatility-Adjusted</h3>
+                    <p class="strategy-tagline-card">"Adapt to market conditions"</p>
+
+                    <div class="strategy-rules" id="volatility-rules">
+                        <!-- Rules populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Cycle-Aware Card -->
+                <div class="strategy-card glass-card" data-strategy="cycle">
+                    <h3>Cycle-Aware</h3>
+                    <p class="strategy-tagline-card">"Ride the 4-year waves"</p>
+
+                    <div class="strategy-rules" id="cycle-rules">
+                        <!-- Rules populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Chart -->
+            <div class="comparison-chart-card glass-card">
+                <h3>Strategy Comparison: BTC Balance Over Time</h3>
+                <canvas id="comparison-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Strategy Detail Modal -->
+    <div id="strategy-modal" class="strategy-modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close">✕</button>
+
+            <div id="modal-body">
+                <!-- Dynamic content populated by JavaScript -->
+            </div>
         </div>
     </div>
 
